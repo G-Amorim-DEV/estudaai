@@ -1,0 +1,7 @@
+{
+  "appId": "br.com.estudaai.app",
+  "appName": "EstudaAí",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}

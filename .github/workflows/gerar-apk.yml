@@ -1,0 +1,54 @@
+name: Gerar APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências
+        run: |
+          npm install --no-audit --no-fund
+          pip install pillow
+
+      - name: Montar projeto Android
+        run: bash scripts/preparar-android.sh
+
+      - name: Compilar APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          mkdir -p ../saida
+          cp app/build/outputs/apk/release/app-release.apk ../saida/EstudaAi.apk
+
+      - name: Guardar APK (aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: EstudaAi-apk
+          path: saida/EstudaAi.apk
+
+      - name: Publicar na página de Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: EstudaAí v1.${{ github.run_number }}
+          body: Baixe o arquivo EstudaAi.apk abaixo e abra no celular Android para instalar.
+          files: saida/EstudaAi.apk

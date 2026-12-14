@@ -1,0 +1,7 @@
+node_modules/
+android/
+assets/
+saida/
+www/lib/
+www/icon.png
+*.apk

@@ -1,0 +1,23 @@
+{
+  "name": "estudaai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EstudaAí: envie seus materiais e gere questionários para provas e apresentações",
+  "scripts": {
+    "preparar": "bash scripts/preparar-android.sh",
+    "apk": "bash scripts/preparar-android.sh && cd android && ./gradlew assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "4.10.38"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "9.2.0"
+  }
+}
